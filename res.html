@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyRestaurant - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fff8f0;
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: linear-gradient(to right, #d63384, #fd7e14);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            animation: zoomIn 1.5s ease forwards;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease forwards;
+        }
+        
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        .btn-hero {
+            background: #0d6efd;
+            color: white;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-hero:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        /* Section titles */
+        
+        h2.section-title {
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        /* Chef images */
+        
+        .chef-img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .chef-img:hover {
+            transform: scale(1.1);
+        }
+        /* Fade-in sections */
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-in-out;
+        }
+        
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🍴 MyRestaurant</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Welcome to MyRestaurant</h1>
+        <p>Delicious Food, Cozy Ambience, Unforgettable Memories</p>
+        <a href="menu.html" class="btn btn-hero btn-lg">View Menu</a>
+    </header>
+
+    <!-- Meet Our Chefs Section -->
+    <section class="container my-5 fade-in">
+        <h2 class="section-title">Meet Our Chefs</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <img src="https://images.stockcake.com/public/e/c/9/ec99397d-f907-4b71-b645-479318f7c71e_large/chef-serving-food-stockcake.jpg" class="chef-img mb-2" alt="Chef 1">
+                <h5>Chef Mario</h5>
+                <p>Head Chef</p>
+            </div>
+            <div class="col-md-4">
+                <img src="https://thumbs.dreamstime.com/b/female-chef-14984977.jpg" class="chef-img mb-2" alt="Chef 2">
+                <h5>Chef Anna</h5>
+                <p>Pastry Expert</p>
+            </div>
+            <div class="col-md-4">
+                <img src="https://img.pikbest.com/png-images/20250502/cartoon-kids-chef-who-cooking-lots-of-fast-food_11694699.png!w700wp" class="chef-img mb-2" alt="Chef 3">
+                <h5>Chef Liam</h5>
+                <p>Italian Cuisine</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Call-to-Action -->
+    <section class="bg-warning text-dark text-center py-5 fade-in">
+        <h2>Book Your Table Now!</h2>
+        <p>Enjoy a delicious meal with your family and friends.</p>
+        <a href="contact.html" class="btn btn-dark btn-lg">Reserve Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>© 2025 MyRestaurant | All Rights Reserved</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade-in animation
+        const faders = document.querySelectorAll('.fade-in');
+
+        function checkFadeIn() {
+            faders.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('show');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkFadeIn);
+        window.addEventListener('DOMContentLoaded', checkFadeIn);
+    </script>
+
+</body>
+
+</html>
